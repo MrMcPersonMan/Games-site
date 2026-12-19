@@ -12,7 +12,6 @@ def insertB64(encodedString):
                 <script>let l = atob("{encodedString}"); var theIframe = document.getElementById("test"); theIframe.srcdoc = l;</script>
             </body>
           </foreignObject>
-              <script><![CDATA[...]]></script>
         </svg>'''
 
 
