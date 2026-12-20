@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gamesssssssssss :)</title>
+  <style>
+    :root {
+      --bg: #0c0f17;
+      --surface: #151a27;
+      --surface-hover: #1c2334;
+      --border: #263047;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --tag-bg: rgba(56, 189, 248, 0.12);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(12, 15, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 2rem auto 1.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(168, 85, 247, 0.14)), var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.5rem, 4vw, 3rem);
+      display: grid;
+      gap: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #061018;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1.5rem 0 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar h2 {
+      font-size: 1.35rem;
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--tag-bg);
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .game-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .game-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+    }
+
+    .game-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .game-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .game-genre {
+      background: var(--tag-bg);
+      color: var(--accent);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .game-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .game-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .game-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.6rem;
+      margin-top: 0.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .game-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .play-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .play-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>super secret games website.com</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="hero" id="featured">
+    <div class="hero-card">
+      <h1>play amazing unblocked games</h1>
+      <p>
+        play free unblocked games with an amazing selection of games, filter by catagory, and play games that are skill based, puzzle based, or strategy based. all games are free to play and unblocked.
+      </p>
+    </div>
+  </section>
+
+  <main id="games">
+    <div class="toolbar">
+      <h2>All Games</h2>
+      <div class="filters" role="group" aria-label="Filter games by genre">
+        <button class="filter-btn active" data-genre="All" type="button">All</button>
+        <button class="filter-btn" data-genre="Skill" type="button">Skill</button>
+        <button class="filter-btn" data-genre="Puzzle" type="button">Puzzle</button>
+        <button class="filter-btn" data-genre="Strategy" type="button">Strategy</button>
+      </div>
+    </div>
+
+    <div class="game-grid" id="game-grid"></div>
+  </main>
+
+  <template id="game-card-template">
+    <article class="game-card">
+      <div class="game-body">
+        <div class="game-meta">
+          <span class="game-genre"></span>
+        </div>
+        <h3 class="game-title"></h3>
+        <p class="game-desc"></p>
+        <div class="game-footer">
+          <a class="play-link" href="#">Play Now →</a>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <footer id="about">
+    <p>thanks to the website i stole the html template from and the people who actually made the games</p>
+  </footer>
+
+  <script>
+    const games = [
+      {
+        title: "pink minesweeper",
+        genre: "Puzzle",
+        description: "minesweeper but pink",
+        url: "mine.html",
+      },
+      {
+        title: "paperclip factory",
+        genre: "Strategy",
+        description: "factory game where you make paperclips",
+        url: "paperclips/paperclip.html",
+      },
+      {
+        title: "proppeler colours",
+        genre: "Skill",
+        description: "fly around and collect coins and avoid obstacles",
+        url: "proppeler.html",
+      }
+    ];
+
+    const grid = document.getElementById("game-grid");
+    const template = document.getElementById("game-card-template");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function renderGames(genre = "All") {
+      grid.innerHTML = "";
+      const filtered = genre === "All" ? games : games.filter((g) => g.genre === genre);
+
+      for (const game of filtered) {
+        const clone = template.content.cloneNode(true);
+
+        clone.querySelector(".game-genre").textContent = game.genre;
+        clone.querySelector(".game-title").textContent = game.title;
+        clone.querySelector(".game-desc").textContent = game.description;
+        clone.querySelector(".play-link").href = game.url;
+
+        grid.appendChild(clone);
+      }
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGames(btn.dataset.genre);
+      });
+    });
+
+    renderGames();
+  </script>
+</body>
+</html>
