@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Propeller Colors</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    font-family: 'Fredoka', 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #16161a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  #app-container {
+    width: 100%;
+    max-width: 400px;
+    height: 100%;
+    max-height: 700px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 4px solid #ffffff;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+    transition: max-width 0.25s ease, max-height 0.25s ease, filter 0.3s ease, transform 0.3s ease;
+  }
+
+  #app-container.tablet-mode {
+    max-width: 680px;
+    max-height: 850px;
+  }
+
+  #app-container.weird-colors {
+    filter: invert(0.92) hue-rotate(195deg) saturate(2.5) contrast(1.2);
+    transform: rotate(-1.2deg) skewX(1.5deg);
+  }
+  #app-container.weird-colors * {
+    font-family: 'Comic Sans MS', 'Papyrus', cursive !important;
+  }
+  #app-container.weird-colors .cute-btn {
+    border-radius: 34px 8px 28px 12px !important;
+    border: 3.5px dotted rgba(64, 51, 77, 0.85) !important;
+    transform: rotate(0.8deg);
+  }
+  #app-container.weird-colors .cute-btn:nth-child(even) {
+    transform: rotate(-1.1deg);
+  }
+  #app-container.weird-colors #color-preview {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    animation: weirdSpin 3s linear infinite;
+  }
+  #app-container.weird-colors .title-text {
+    animation: weirdSkew 1.4s ease-in-out infinite alternate;
+  }
+
+  #app-container.reduce-motion #propeller-blade,
+  #app-container.reduce-motion #duck-emoji,
+  #app-container.reduce-motion #color-preview,
+  #app-container.reduce-motion .title-text {
+    animation: none !important;
+  }
+
+  @keyframes weirdSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.12); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+  @keyframes weirdSkew {
+    0% { transform: skewX(-8deg) scale(0.97); }
+    100% { transform: skewX(8deg) scale(1.04); }
+  }
+
+  .screen {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  .cute-btn {
+    border: 3.5px solid #ffffff;
+    border-radius: 12px;
+    font-weight: 700;
+    color: rgb(64, 51, 77);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.06s, filter 0.1s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  .cute-btn:hover {
+    filter: brightness(1.04);
+  }
+
+  .cute-btn:active {
+    transform: translateY(3px) scale(0.98);
+    filter: brightness(0.92);
+  }
+
+  .title-text {
+    font-size: 27px;
+    font-weight: 700;
+    color: rgb(242, 107, 158);
+    -webkit-text-stroke: 1.5px rgb(54, 42, 66);
+    paint-order: stroke fill;
+    text-shadow: 0 3px 0 rgba(54, 42, 66, 0.35);
+    text-align: center;
+    margin: 0;
+    letter-spacing: 0.5px;
+  }
+
+  #tos-screen {
+    background-color: rgb(242, 230, 245);
+    gap: 14px;
+  }
+
+  #tos-box {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.92);
+    border: 3.5px solid #ffffff;
+    border-radius: 12px;
+    padding: 15px;
+    overflow-y: auto;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: rgb(64, 56, 82);
+    white-space: pre-wrap;
+    line-height: 1.45;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    height: 62px;
+    width: 100%;
+  }
+
+  .btn-row .cute-btn {
+    flex: 1;
+    font-size: 17px;
+  }
+
+  #device-screen {
+    background-color: rgb(230, 245, 255);
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .device-card {
+    width: 88%;
+    max-width: 340px;
+    height: 110px;
+    font-size: 21px;
+    gap: 4px;
+  }
+
+  .device-sub {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  #menu-screen {
+    background-color: rgb(214, 242, 255);
+    gap: 11px;
+    padding: 20px;
+  }
+
+  #menu-title {
+    font-size: 30px;
+    margin-top: 4px;
+  }
+  #preview-container {
+    height: 118px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  #propeller-blade {
+    width: 50px;
+    height: 5px;
+    background: rgb(80, 80, 100);
+    border: 1.5px solid #ffffff;
+    border-radius: 4px;
+    margin-bottom: 3px;
+    animation: spinBlade 0.45s infinite alternate ease-in-out;
+  }
+
+  @keyframes spinBlade {
+    from { width: 16px; }
+    to { width: 54px; }
+  }
+
+  #color-preview {
+    width: 88px;
+    height: 88px;
+    border-radius: 14px;
+    border: 4px solid #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 31px;
+    font-weight: 700;
+    color: rgb(64, 51, 77);
+    cursor: pointer;
+    transition: transform 0.08s;
+  }
+
+  #color-preview:active {
+    transform: scale(0.93);
+  }
+
+  #stats-lbl {
+    background: rgba(255, 255, 255, 0.72);
+    border: 3px solid #ffffff;
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-align: center;
+    color: rgb(77, 89, 122);
+    line-height: 1.45;
+  }
+
+  .menu-btn {
+    height: 56px;
+  }
+
+  #settings-screen {
+    background-color: rgb(232, 238, 255);
+    gap: 10px;
+    padding: 16px;
+  }
+
+  #settings-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 2px 4px 12px 2px;
+  }
+
+  .settings-section-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: rgb(90, 102, 140);
+    margin-top: 6px;
+    padding-left: 4px;
+  }
+
+  .setting-row {
+    background: rgba(255, 255, 255, 0.85);
+    border: 3px solid #ffffff;
+    border-radius: 12px;
+    padding: 9px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  .setting-row.secret-row {
+    border: 3px dashed rgb(195, 130, 225);
+    background: rgba(252, 238, 255, 0.92);
+  }
+
+  .setting-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: left;
+  }
+
+  .setting-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: rgb(64, 51, 77);
+  }
+
+  .setting-desc {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: rgb(105, 112, 140);
+    line-height: 1.25;
+  }
+
+  .setting-toggle-btn {
+    min-width: 112px;
+    height: 38px;
+    font-size: 12px;
+    border-radius: 10px;
+    padding: 4px 8px;
+    flex-shrink: 0;
+  }
+
+  #gacha-menu-screen {
+    background-color: rgb(255, 238, 248);
+    gap: 12px;
+    padding: 18px;
+  }
+
+  #gacha-coins-lbl {
+    align-self: center;
+    background: rgba(255, 255, 255, 0.8);
+    border: 3px solid #ffffff;
+    border-radius: 12px;
+    padding: 6px 16px;
+    text-align: center;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: rgb(110, 75, 115);
+  }
+
+  .gacha-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    justify-content: center;
+  }
+
+  .gacha-item-btn {
+    height: 75px;
+    font-size: 16.5px;
+    gap: 3px;
+  }
+
+  .gacha-sub {
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  #secret-screen {
+    background-color: rgb(255, 248, 200);
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    text-align: center;
+  }
+
+  #duck-emoji {
+    font-size: 92px;
+    animation: bounce 1.1s infinite ease-in-out;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  #duck-text {
+    font-size: 27px;
+    font-weight: 700;
+    color: rgb(245, 155, 35);
+    -webkit-text-stroke: 1.5px rgb(64, 51, 77);
+    paint-order: stroke fill;
+    text-shadow: 0 3px 0 rgba(64, 51, 77, 0.25);
+    padding: 0 12px;
+  }
+
+  #colors-screen {
+    background-color: rgb(245, 235, 250);
+    padding: 14px;
+    gap: 10px;
+  }
+
+  #colors-grid {
+    flex: 1;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    align-content: start;
+    padding: 2px 2px 12px 2px;
+  }
+
+  .tablet-mode #colors-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .color-btn {
+    height: 102px;
+    font-size: 13px;
+    gap: 4px;
+  }
+
+  .face-badge {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .color-locked-btn {
+    height: 102px;
+    font-size: 14.5px;
+  }
+
+  #game-screen {
+    padding: 0;
+  }
+
+  #game-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+
+  #hud {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 3px solid #ffffff;
+    border-radius: 11px;
+    padding: 6px 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: rgb(64, 64, 97);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.14);
+    pointer-events: none;
+    transition: background 0.4s, color 0.4s, border-color 0.4s, font-size 0.2s;
+  }
+
+  #hud.large-hud {
+    font-size: 17.5px;
+  }
+
+  #hud.night-hud {
+    background: rgba(28, 32, 66, 0.85);
+    border-color: rgba(255, 255, 255, 0.75);
+    color: rgb(235, 240, 255);
+  }
+
+  #pause-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 3px solid #ffffff;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+    font-size: 15px;
+    z-index: 20;
+    padding: 0;
+  }
+
+  #pause-overlay, #popup-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.48);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+  }
+
+  #pause-box, #popup-box {
+    width: 82%;
+    max-width: 340px;
+    background: rgb(242, 217, 235);
+    border: 4px solid #ffffff;
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
+    text-align: center;
+  }
+
+  #popup-title, #pause-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgb(64, 51, 77);
+    border-bottom: 3px solid rgba(255, 255, 255, 0.75);
+    width: 100%;
+    padding-bottom: 8px;
+  }
+
+  #popup-text {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: rgb(64, 51, 77);
+    white-space: pre-wrap;
+    line-height: 1.4;
+  }
+
+  .popup-btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .popup-action-btn {
+    width: 100%;
+    height: 48px;
+    font-size: 15.5px;
+  }
+</style>
+</head>
+<body>
+<div id="app-container">
+  <div id="tos-screen" class="screen">
+    <h1 class="title-text">TERMS OF SERVICE</h1>
+    <div id="tos-box"></div>
+    <div class="btn-row">
+      <button id="decline-btn" class="cute-btn" style="background: rgb(255,166,173); box-shadow: 0 4px 0 rgb(191,124,130);">DECLINE</button>
+      <button id="agree-btn" class="cute-btn" style="background: rgb(140,235,173); box-shadow: 0 4px 0 rgb(105,176,130); font-size: 18px;">I AGREE</button>
+    </div>
+  </div>
+
+  <div id="device-screen" class="screen">
+    <h1 class="title-text" style="font-size: 27px;">SELECT DEVICE</h1>
+    <p style="margin: 0; color: rgb(77, 89, 122); font-weight: 700; font-size: 15px;">Choose your screen layout</p>
+    <button id="select-phone-btn" class="cute-btn device-card" style="background: rgb(173, 219, 255); box-shadow: 0 4px 0 rgb(130, 164, 191);">
+      <span>📱 PHONE</span>
+      <span class="device-sub">Compact vertical screen</span>
+    </button>
+    <button id="select-tablet-btn" class="cute-btn device-card" style="background: rgb(195, 240, 200); box-shadow: 0 4px 0 rgb(140, 185, 145);">
+      <span>📟 TABLET</span>
+      <span class="device-sub">Wider playfield &amp; larger grid</span>
+    </button>
+  </div>
+
+  <div id="menu-screen" class="screen">
+    <h1 id="menu-title" class="title-text">PROPELLER COLORS</h1>
+    <div id="preview-container">
+      <div id="propeller-blade"></div>
+      <div id="color-preview" title="Secret?"></div>
+    </div>
+    <div id="stats-lbl"></div>
+    <button id="play-btn" class="cute-btn menu-btn" style="background: rgb(140,235,173); box-shadow: 0 4px 0 rgb(105,176,130); font-size: 21px;">PLAY GAME</button>
+    <button id="gacha-menu-btn" class="cute-btn menu-btn" style="background: rgb(255,184,219); box-shadow: 0 4px 0 rgb(191,138,164); font-size: 17.5px;">GACHA MENU</button>
+    <button id="colors-btn" class="cute-btn menu-btn" style="background: rgb(173,219,255); box-shadow: 0 4px 0 rgb(130,164,191); font-size: 15.5px;">MY COLORS</button>
+    <button id="settings-btn" class="cute-btn menu-btn" style="background: rgb(225,215,250); box-shadow: 0 4px 0 rgb(170,160,195); font-size: 15px;">SETTINGS</button>
+  </div>
+
+  <div id="settings-screen" class="screen">
+    <button id="settings-back-btn" class="cute-btn" style="height: 46px; background: rgb(255,199,219); box-shadow: 0 4px 0 rgb(191,149,164); font-size: 15px;">&lt; BACK TO MENU</button>
+    <h1 class="title-text" style="font-size: 24px;">SETTINGS</h1>
+    <div id="settings-list">
+      <div class="settings-section-title">Environment</div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-name">Sky Theme</div>
+          <div class="setting-desc">Day/night cycle every 500m or fixed</div>
+        </div>
+        <button id="set-sky-btn" class="cute-btn setting-toggle-btn"></button>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-name">Cloud Density</div>
+          <div class="setting-desc">Adjust background cloud count</div>
+        </div>
+        <button id="set-clouds-btn" class="cute-btn setting-toggle-btn"></button>
+      </div>
+
+      <div class="settings-section-title">Mobile &amp; Display</div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-name">Screen Layout</div>
+          <div class="setting-desc">Compact phone or wider tablet playfield</div>
+        </div>
+        <button id="set-device-btn" class="cute-btn setting-toggle-btn"></button>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-name">Touch Controls</div>
+          <div class="setting-desc">Follow finger directly or relative slide</div>
+        </div>
+        <button id="set-touch-btn" class="cute-btn setting-toggle-btn"></button>
+      </div>
+
+      <div class="settings-section-title">Accessibility</div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-name">Reduce Motion</div>
+          <div class="setting-desc">Stops tilt, propeller spin &amp; flashes</div>
+        </div>
+        <button id="set-motion-btn" class="cute-btn setting-toggle-btn"></button>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-name">High Contrast</div>
+          <div class="setting-desc">Dark outlines &amp; subtle lane guides</div>
+        </div>
+        <button id="set-contrast-btn" class="cute-btn setting-toggle-btn"></button>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-name">Large HUD</div>
+          <div class="setting-desc">Bigger height and coin counter text</div>
+        </div>
+        <button id="set-hud-btn" class="cute-btn setting-toggle-btn"></button>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-name">Screen Flash</div>
+          <div class="setting-desc">Gentle yellow flash when grabbing coins</div>
+        </div>
+        <button id="set-flash-btn" class="cute-btn setting-toggle-btn"></button>
+      </div>
+
+      <div class="settings-section-title">Data</div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-name">Reset Progress</div>
+          <div class="setting-desc">Wipe coins, high score &amp; unlocked colors</div>
+        </div>
+        <button id="set-reset-btn" class="cute-btn setting-toggle-btn" style="background: rgb(255,166,173); box-shadow: 0 3px 0 rgb(191,124,130);">RESET</button>
+      </div>
+
+      <div class="setting-row secret-row">
+        <div class="setting-info">
+          <div class="setting-name">Colors (???)</div>
+          <div class="setting-desc">Do not press unless you dare</div>
+        </div>
+        <button id="set-weird-btn" class="cute-btn setting-toggle-btn"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gacha-menu-screen" class="screen">
+    <h1 class="title-text">GACHA MENU</h1>
+    <div id="gacha-coins-lbl">Coins: 100</div>
+    <div class="gacha-list">
+      <button id="gacha-normal-btn" class="cute-btn gacha-item-btn" style="background: rgb(255,184,219); box-shadow: 0 4px 0 rgb(191,138,164);">
+        <span>MYSTERY CAPSULE (50 Coins)</span>
+        <span class="gacha-sub">44 Classic Colors</span>
+      </button>
+      <button id="gacha-pastel-btn" class="cute-btn gacha-item-btn" style="background: rgb(215,245,235); box-shadow: 0 4px 0 rgb(155,190,180);">
+        <span>PASTEL CAPSULE (75 Coins)</span>
+        <span class="gacha-sub">8 Soft Pastel Colors</span>
+      </button>
+      <button id="gacha-face-btn" class="cute-btn gacha-item-btn" style="background: rgb(255,214,153); box-shadow: 0 4px 0 rgb(191,160,115);">
+        <span>FACE CAPSULE (100 Coins)</span>
+        <span class="gacha-sub">8 Cute Face Colors</span>
+      </button>
+      <button id="gacha-fruit-btn" class="cute-btn gacha-item-btn" style="background: rgb(255,175,175); box-shadow: 0 4px 0 rgb(195,125,125);">
+        <span>FRUIT CAPSULE (125 Coins)</span>
+        <span class="gacha-sub">4 Juicy Fruit Colors</span>
+      </button>
+    </div>
+    <button id="gacha-back-btn" class="cute-btn" style="height: 48px; background: rgb(173,219,255); box-shadow: 0 4px 0 rgb(130,164,191); font-size: 15.5px;">&lt; BACK TO MENU</button>
+  </div>
+
+  <div id="secret-screen" class="screen">
+    <div id="duck-emoji">🦆</div>
+    <div id="duck-text">this game is made by appeljuiec</div>
+    <button id="secret-back-btn" class="cute-btn" style="width: 80%; height: 54px; background: rgb(255, 200, 110); box-shadow: 0 4px 0 rgb(195, 145, 70); font-size: 16.5px;">&lt; BACK TO MENU</button>
+  </div>
+
+  <div id="colors-screen" class="screen">
+    <button id="back-btn" class="cute-btn" style="height: 48px; background: rgb(255,199,219); box-shadow: 0 4px 0 rgb(191,149,164); font-size: 15.5px;">&lt; BACK TO MENU</button>
+    <div id="colors-grid"></div>
+  </div>
+
+  <div id="game-screen" class="screen">
+    <canvas id="game-canvas" width="400" height="700"></canvas>
+    <div id="hud">Height: 0m (Best: 0m) &nbsp; | &nbsp; Coins: 0</div>
+    <button id="pause-btn" class="cute-btn" title="Pause">||</button>
+  </div>
+
+  <div id="pause-overlay">
+    <div id="pause-box">
+      <div id="pause-title">PAUSED</div>
+      <div class="popup-btn-stack">
+        <button id="resume-btn" class="cute-btn popup-action-btn" style="background: rgb(140,235,173); box-shadow: 0 4px 0 rgb(105,176,130);">RESUME</button>
+        <button id="pause-quit-btn" class="cute-btn popup-action-btn" style="background: rgb(255,166,173); box-shadow: 0 4px 0 rgb(191,124,130);">QUIT TO MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="popup-overlay">
+    <div id="popup-box">
+      <div id="popup-title">Title</div>
+      <div id="popup-text">Message</div>
+      <div id="popup-buttons" class="popup-btn-stack"></div>
+    </div>
+  </div>
+</div>
+<script>
+const TOS_TEXT = `Terms of Service
+Last Updated: November 2026
+Welcome! By accessing or using Propeller Colors, you agree to follow these rules. If you do not agree with them, please do not use the service.
+
+1. my stuff
+
+- All content on this platform—including the code, design, text, logos, and original artwork—belongs exclusively to the creator, You not copy, steal, reupload, or claim any of this work as your own without written permission.
+
+2. Cheating, Bug Abuse & Modding
+
+• No Exploits: You must not use cheats, hacks, bots, or third-party exploits to gain an unfair advantage or disrupt the experience for others.
+• No Bug Abuse: Intentionally taking advantage of bugs, glitches, or errors in the system is strictly prohibited. If you find a bug, please report it instead of abusing it.
+• Mods Are Welcome: Custom modifications (mods) are allowed, provided they do not break the rules above, steal paid content, or harm the platform.
+
+3. Account Suspension & Termination
+
+I reserve the right to suspend or permanently ban any user who breaks these rules, annoys me, i just want to ban because of any reason, disrupts the community, or abuses the service, at my sole discretion.
+
+4. Disclaimer ("As-Is" Service)
+
+This service is provided "as-is" without any guarantees. While I do my best to keep everything working smoothly, I am not responsible for any bugs, downtime, lost data, or issues caused by using this platform.
+
+5. Changes to These Terms
+
+I may update or change these Terms of Service at any time. Continued use of the service after any updates means you accept the new rules.`;
+
+const NORMAL_COLORS = [
+  ["Apricot", [1.0, 0.72, 0.45]], ["Sand", [0.85, 0.75, 0.58]], ["Clay", [0.72, 0.62, 0.52]], ["Caramel", [0.78, 0.58, 0.42]],
+  ["Coral", [0.98, 0.55, 0.38]], ["Blush", [0.98, 0.92, 0.95]], ["Cocoa", [0.65, 0.45, 0.35]], ["Slate", [0.45, 0.45, 0.50]],
+  ["Mist", [0.75, 0.78, 0.82]], ["Tangerine", [1.0, 0.68, 0.35]], ["Marigold", [0.98, 0.82, 0.42]], ["Mint", [0.55, 0.90, 0.55]],
+  ["Bubblegum", [1.0, 0.78, 0.86]], ["Cream", [0.95, 0.92, 0.85]], ["Bronze", [0.72, 0.52, 0.35]], ["Butter", [1.0, 0.96, 0.72]],
+  ["Denim", [0.42, 0.48, 0.65]], ["Lemon", [1.0, 0.92, 0.42]], ["Taupe", [0.72, 0.60, 0.52]], ["Steel", [0.62, 0.65, 0.75]],
+  ["Fawn", [0.85, 0.68, 0.50]], ["Chestnut", [0.65, 0.48, 0.38]], ["Periwinkle", [0.70, 0.75, 0.85]], ["Pebble", [0.65, 0.68, 0.72]],
+  ["Lavender", [0.75, 0.65, 0.85]], ["Honey", [0.98, 0.88, 0.45]], ["Cloud", [0.88, 0.88, 0.92]], ["Amber", [0.98, 0.80, 0.40]],
+  ["Oat", [0.78, 0.68, 0.58]], ["Crimson", [0.88, 0.25, 0.32]], ["Emerald", [0.22, 0.78, 0.48]], ["Cobalt", [0.25, 0.45, 0.88]],
+  ["Violet", [0.62, 0.35, 0.88]], ["Teal", [0.22, 0.72, 0.75]], ["Mustard", [0.88, 0.72, 0.20]], ["Plum", [0.58, 0.28, 0.55]],
+  ["Olive", [0.55, 0.62, 0.32]], ["Rust", [0.76, 0.36, 0.22]], ["Indigo", [0.32, 0.28, 0.68]], ["Turquoise", [0.30, 0.88, 0.82]],
+  ["Magenta", [0.92, 0.30, 0.68]], ["Saffron", [0.96, 0.62, 0.18]], ["Charcoal", [0.30, 0.32, 0.36]], ["Moss", [0.42, 0.58, 0.38]]
+];
+
+const PASTEL_COLORS = [
+  ["Pastel Pink", [1.0, 0.82, 0.88]], ["Pastel Blue", [0.76, 0.89, 1.0]], ["Pastel Mint", [0.76, 0.97, 0.84]], ["Pastel Lilac", [0.87, 0.80, 0.98]],
+  ["Pastel Peach", [1.0, 0.86, 0.76]], ["Pastel Lemon", [1.0, 0.97, 0.76]], ["Pastel Aqua", [0.75, 0.96, 0.95]], ["Pastel Rose", [0.99, 0.79, 0.82]]
+];
+
+const FACE_COLORS = [
+  ["Happy Berry", [1.0, 0.62, 0.78], "^ᴗ^"], ["Winky Sky", [0.55, 0.85, 1.0], "•ᴗ<"], ["Sleepy Lilac", [0.80, 0.68, 0.98], "-_-"], ["Derpy Lime", [0.65, 0.95, 0.60], "°▽°"],
+  ["Kitty Peach", [1.0, 0.76, 0.58], "•ω•"], ["Shocked Aqua", [0.52, 0.94, 0.86], "O_O"], ["Cool Gold", [1.0, 0.86, 0.42], "•̀ᴗ•́"], ["Blushy Rose", [0.98, 0.68, 0.72], "≧◡≦"]
+];
+
+const FRUIT_COLORS = [
+  ["Apple", [0.95, 0.32, 0.35], "🍎"], ["Strawberry", [1.0, 0.45, 0.58], "🍓"], ["Blueberry", [0.38, 0.52, 0.92], "🫐"], ["Watermelon", [0.98, 0.48, 0.55], "🍉"]
+];
+
+const ALL_COLORS = [...NORMAL_COLORS, ...PASTEL_COLORS, ...FACE_COLORS, ...FRUIT_COLORS];
+function toRgb(arr, mult = 1) {
+  return `rgb(${Math.round(arr[0]*255*mult)}, ${Math.round(arr[1]*255*mult)}, ${Math.round(arr[2]*255*mult)})`;
+}
+
+const DEFAULT_SETTINGS = {
+  skyMode: 'adaptive', cloudDensity: 'normal', touchMode: 'follow',
+  reduceMotion: false, highContrast: false, largeHud: false, screenFlash: true, weirdColors: false
+};
+
+const saveData = {
+  coins: 100, highScore: 0, unlocked: ["Apricot"], equipped: "Apricot", accepted_tos: false, device: null,
+  settings: { ...DEFAULT_SETTINGS },
+  load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('propeller_colors_save'));
+      if (saved) {
+        this.coins = saved.coins ?? 100; this.highScore = saved.highScore ?? 0;
+        this.unlocked = saved.unlocked ?? ["Apricot"]; this.equipped = saved.equipped ?? "Apricot";
+        this.accepted_tos = saved.accepted_tos ?? false; this.device = saved.device ?? null;
+        this.settings = { ...DEFAULT_SETTINGS, ...(saved.settings || {}) };
+      }
+    } catch (e) {}
+  },
+  save() {
+    try {
+      localStorage.setItem('propeller_colors_save', JSON.stringify({
+        coins: this.coins, highScore: this.highScore, unlocked: this.unlocked,
+        equipped: this.equipped, accepted_tos: this.accepted_tos, device: this.device, settings: this.settings
+      }));
+    } catch (e) {}
+  }
+};
+saveData.load();
+
+function applyVisualSettings() {
+  const container = document.getElementById('app-container');
+  const hudEl = document.getElementById('hud');
+  container.classList.toggle('tablet-mode', saveData.device === 'tablet');
+  container.classList.toggle('reduce-motion', !!saveData.settings.reduceMotion);
+  container.classList.toggle('weird-colors', !!saveData.settings.weirdColors);
+  hudEl.classList.toggle('large-hud', !!saveData.settings.largeHud);
+}
+applyVisualSettings();
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 'menu-screen') updateMenuUI();
+  if (id === 'settings-screen') updateSettingsUI();
+  if (id === 'gacha-menu-screen') updateGachaUI();
+  if (id === 'colors-screen') buildColorsGrid();
+  if (id === 'game-screen') startGame();
+}
+
+function showPopup(title, text, buttons) {
+  document.getElementById('popup-title').textContent = title;
+  document.getElementById('popup-text').textContent = text;
+  const btnContainer = document.getElementById('popup-buttons');
+  btnContainer.innerHTML = '';
+  buttons.forEach(({ label, color, onClick }) => {
+    const btn = document.createElement('button');
+    btn.className = 'cute-btn popup-action-btn';
+    btn.textContent = label;
+    btn.style.background = toRgb(color);
+    btn.style.boxShadow = `0 4px 0 ${toRgb(color, 0.75)}`;
+    btn.onclick = () => { document.getElementById('popup-overlay').style.display = 'none'; if (onClick) onClick(); };
+    btnContainer.appendChild(btn);
+  });
+  document.getElementById('popup-overlay').style.display = 'flex';
+}
+
+document.getElementById('tos-box').textContent = TOS_TEXT;
+document.getElementById('agree-btn').onclick = () => { saveData.accepted_tos = true; saveData.save(); showScreen('device-screen'); };
+document.getElementById('decline-btn').onclick = () => { document.body.innerHTML = "<h2 style='color:white; text-align:center;'>You declined the Terms of Service. Close this tab to exit.</h2>"; };
+document.getElementById('select-phone-btn').onclick = () => { saveData.device = 'phone'; saveData.save(); applyVisualSettings(); showScreen('menu-screen'); };
+document.getElementById('select-tablet-btn').onclick = () => { saveData.device = 'tablet'; saveData.save(); applyVisualSettings(); showScreen('menu-screen'); };
+
+function updateMenuUI() {
+  const found = ALL_COLORS.find(c => c[0] === saveData.equipped) || ALL_COLORS[0];
+  const preview = document.getElementById('color-preview');
+  preview.style.backgroundColor = toRgb(found[1]);
+  preview.style.boxShadow = `0 5px 0 ${toRgb(found[1], 0.75)}`;
+  preview.textContent = found[2] || "";
+  document.getElementById('stats-lbl').innerHTML = `Best: ${saveData.highScore}m &nbsp; | &nbsp; Coins: ${saveData.coins}<br>Color: ${saveData.equipped} (${saveData.unlocked.length}/${ALL_COLORS.length})`;
+  document.getElementById('colors-btn').textContent = `MY COLORS (${ALL_COLORS.length})`;
+}
+function setToggleStyle(btn, label, isActive) {
+  btn.textContent = label;
+  const col = isActive ? [0.55, 0.92, 0.68] : [0.86, 0.88, 0.95];
+  btn.style.background = toRgb(col);
+  btn.style.boxShadow = `0 3px 0 ${toRgb(col, 0.75)}`;
+}
+
+function updateSettingsUI() {
+  const s = saveData.settings;
+  const skyLabels = { adaptive: 'ADAPTIVE', day: 'ALWAYS DAY', night: 'ALWAYS NIGHT' };
+  setToggleStyle(document.getElementById('set-sky-btn'), skyLabels[s.skyMode], s.skyMode !== 'adaptive');
+  const cloudLabels = { normal: 'NORMAL', dense: 'DENSE', clear: 'CLEAR' };
+  setToggleStyle(document.getElementById('set-clouds-btn'), cloudLabels[s.cloudDensity], s.cloudDensity !== 'normal');
+  const isTablet = saveData.device === 'tablet';
+  setToggleStyle(document.getElementById('set-device-btn'), isTablet ? '📟 TABLET' : '📱 PHONE', isTablet);
+  setToggleStyle(document.getElementById('set-touch-btn'), s.touchMode === 'slide' ? 'SLIDE' : 'FOLLOW', s.touchMode === 'slide');
+  setToggleStyle(document.getElementById('set-motion-btn'), s.reduceMotion ? 'ON' : 'OFF', s.reduceMotion);
+  setToggleStyle(document.getElementById('set-contrast-btn'), s.highContrast ? 'ON' : 'OFF', s.highContrast);
+  setToggleStyle(document.getElementById('set-hud-btn'), s.largeHud ? 'ON' : 'OFF', s.largeHud);
+  setToggleStyle(document.getElementById('set-flash-btn'), s.screenFlash ? 'ON' : 'OFF', s.screenFlash);
+  setToggleStyle(document.getElementById('set-weird-btn'), s.weirdColors ? 'ACTIVE?!' : 'OFF', s.weirdColors);
+}
+
+document.getElementById('settings-btn').onclick = () => showScreen('settings-screen');
+document.getElementById('settings-back-btn').onclick = () => showScreen('menu-screen');
+document.getElementById('set-sky-btn').onclick = () => { const o = ['adaptive', 'day', 'night']; saveData.settings.skyMode = o[(o.indexOf(saveData.settings.skyMode) + 1) % 3]; saveData.save(); updateSettingsUI(); };
+document.getElementById('set-clouds-btn').onclick = () => { const o = ['normal', 'dense', 'clear']; saveData.settings.cloudDensity = o[(o.indexOf(saveData.settings.cloudDensity) + 1) % 3]; saveData.save(); updateSettingsUI(); };
+document.getElementById('set-device-btn').onclick = () => { saveData.device = saveData.device === 'tablet' ? 'phone' : 'tablet'; saveData.save(); applyVisualSettings(); updateSettingsUI(); };
+document.getElementById('set-touch-btn').onclick = () => { saveData.settings.touchMode = saveData.settings.touchMode === 'follow' ? 'slide' : 'follow'; saveData.save(); updateSettingsUI(); };
+document.getElementById('set-motion-btn').onclick = () => { saveData.settings.reduceMotion = !saveData.settings.reduceMotion; saveData.save(); applyVisualSettings(); updateSettingsUI(); };
+document.getElementById('set-contrast-btn').onclick = () => { saveData.settings.highContrast = !saveData.settings.highContrast; saveData.save(); updateSettingsUI(); };
+document.getElementById('set-hud-btn').onclick = () => { saveData.settings.largeHud = !saveData.settings.largeHud; saveData.save(); applyVisualSettings(); updateSettingsUI(); };
+document.getElementById('set-flash-btn').onclick = () => { saveData.settings.screenFlash = !saveData.settings.screenFlash; saveData.save(); updateSettingsUI(); };
+document.getElementById('set-weird-btn').onclick = () => { saveData.settings.weirdColors = !saveData.settings.weirdColors; saveData.save(); applyVisualSettings(); updateSettingsUI(); };
+document.getElementById('set-reset-btn').onclick = () => {
+  showPopup("Reset Progress?", "Wipe your coins back to 100, reset high score to 0m, and lock all colors except Apricot?", [
+    { label: "YES, RESET", color: [1.0, 0.65, 0.68], onClick: () => { saveData.coins = 100; saveData.highScore = 0; saveData.unlocked = ["Apricot"]; saveData.equipped = "Apricot"; saveData.save(); updateMenuUI(); updateSettingsUI(); } },
+    { label: "CANCEL", color: [0.68, 0.88, 1.0] }
+  ]);
+};
+
+function updateGachaUI() { document.getElementById('gacha-coins-lbl').textContent = `Your Coins: ${saveData.coins}`; }
+document.getElementById('color-preview').onclick = () => showScreen('secret-screen');
+document.getElementById('secret-back-btn').onclick = () => showScreen('menu-screen');
+document.getElementById('play-btn').onclick = () => showScreen('game-screen');
+document.getElementById('gacha-menu-btn').onclick = () => showScreen('gacha-menu-screen');
+document.getElementById('gacha-back-btn').onclick = () => showScreen('menu-screen');
+document.getElementById('colors-btn').onclick = () => showScreen('colors-screen');
+
+function rollCapsule(pool, cost, refund, popupTitle, btnColor, categoryLabel) {
+  if (saveData.coins < cost) { showPopup("Not Enough Coins!", `Play the game to collect ${cost} coins.`, [{ label: "OK", color: btnColor }]); return; }
+  saveData.coins -= cost;
+  const [wonColor, , badge] = pool[Math.floor(Math.random() * pool.length)];
+  const badgeLine = badge ? `${badge}\n` : "";
+  let msg = "";
+  if (!saveData.unlocked.includes(wonColor)) { saveData.unlocked.push(wonColor); msg = `YAY! NEW ${categoryLabel}!\n${badgeLine}You unlocked ${wonColor}!`; }
+  else { saveData.coins += refund; msg = `Duplicate ${wonColor}${badge ? ` (${badge})` : ""}!\nRefunded ${refund} coins.`; }
+  saveData.save(); updateGachaUI(); updateMenuUI(); showPopup(popupTitle, msg, [{ label: "YAY!", color: btnColor }]);
+}
+
+document.getElementById('gacha-normal-btn').onclick = () => rollCapsule(NORMAL_COLORS, 50, 25, "Mystery Capsule Opened!", [1.0, 0.72, 0.86], "COLOR");
+document.getElementById('gacha-pastel-btn').onclick = () => rollCapsule(PASTEL_COLORS, 75, 35, "Pastel Capsule Opened!", [0.84, 0.96, 0.92], "PASTEL COLOR");
+document.getElementById('gacha-face-btn').onclick = () => rollCapsule(FACE_COLORS, 100, 50, "Face Capsule Opened!", [1.0, 0.84, 0.60], "FACE COLOR");
+document.getElementById('gacha-fruit-btn').onclick = () => rollCapsule(FRUIT_COLORS, 125, 60, "Fruit Capsule Opened!", [1.0, 0.68, 0.68], "FRUIT COLOR");
+document.getElementById('back-btn').onclick = () => showScreen('menu-screen');
+
+function buildColorsGrid() {
+  const grid = document.getElementById('colors-grid');
+  grid.innerHTML = '';
+  const getLockedLabel = (name) => {
+    if (PASTEL_COLORS.some(c => c[0] === name)) return "? (Pastel)";
+    if (FACE_COLORS.some(c => c[0] === name)) return "? (Face)";
+    if (FRUIT_COLORS.some(c => c[0] === name)) return "? (Fruit)";
+    return "?";
+  };
+  ALL_COLORS.forEach(([name, color, badge]) => {
+    const isUnlocked = saveData.unlocked.includes(name);
+    const btn = document.createElement('button');
+    btn.className = isUnlocked ? 'cute-btn color-btn' : 'cute-btn color-locked-btn';
+    if (isUnlocked) {
+      if (badge) btn.innerHTML = `<span class="face-badge">${badge}</span><span>${name}</span>`;
+      else btn.textContent = name;
+    } else btn.textContent = getLockedLabel(name);
+    const bg = isUnlocked ? color : [0.82, 0.80, 0.86];
+    btn.style.background = toRgb(bg);
+    btn.style.boxShadow = `0 4px 0 ${toRgb(bg, 0.75)}`;
+    if (isUnlocked) btn.onclick = () => equipColor(name);
+    grid.appendChild(btn);
+  });
+}
+
+function equipColor(name) { saveData.equipped = name; saveData.save(); showScreen('menu-screen'); }
+const canvas = document.getElementById('game-canvas');
+const ctx = canvas.getContext('2d');
+const hud = document.getElementById('hud');
+
+let gameState = {
+  running: false, paused: false, playerSize: 45, playerX: 177.5, prevPlayerX: 177.5,
+  playerTilt: 0, lastPointerX: null, flashAlpha: 0, playerY: 555, obstacles: [],
+  coins: [], clouds: [], stars: [], score: 0, runCoins: 0, speed: 5,
+  spawnTimer: 0, nightAmount: 0, lastTime: 0, animFrame: null
+};
+
+function startGame() {
+  canvas.width = canvas.parentElement.clientWidth;
+  canvas.height = canvas.parentElement.clientHeight;
+  gameState.playerX = canvas.width / 2 - gameState.playerSize / 2;
+  gameState.prevPlayerX = gameState.playerX;
+  gameState.playerTilt = 0;
+  gameState.lastPointerX = null;
+  gameState.flashAlpha = 0;
+  gameState.playerY = canvas.height - 100 - gameState.playerSize;
+  gameState.obstacles = [];
+  gameState.coins = [];
+
+  const cloudCount = saveData.settings.cloudDensity === 'clear' ? 0 : (saveData.settings.cloudDensity === 'dense' ? 12 : 6);
+  gameState.clouds = Array.from({length: cloudCount}, () => ({
+    x: Math.random() * Math.max(1, canvas.width - 80),
+    y: Math.random() * canvas.height,
+    w: 65 + Math.random() * 45,
+    speed: 0.3 + Math.random() * 0.3
+  }));
+
+  gameState.stars = Array.from({length: 30}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: 1 + Math.random() * 1.8,
+    phase: Math.random() * Math.PI * 2
+  }));
+
+  gameState.score = 0; gameState.runCoins = 0; gameState.speed = 5;
+  gameState.spawnTimer = 0;
+  gameState.nightAmount = saveData.settings.skyMode === 'night' ? 1 : 0;
+  gameState.paused = false; gameState.running = true;
+  document.getElementById('pause-overlay').style.display = 'none';
+  gameState.lastTime = performance.now();
+  gameState.animFrame = requestAnimationFrame(gameLoop);
+}
+
+function stopGame() {
+  gameState.running = false; gameState.paused = false;
+  document.getElementById('pause-overlay').style.display = 'none';
+  if (gameState.animFrame) cancelAnimationFrame(gameState.animFrame);
+}
+
+function togglePause(forceState) {
+  if (!gameState.running) return;
+  gameState.paused = typeof forceState === 'boolean' ? forceState : !gameState.paused;
+  if (gameState.paused) {
+    document.getElementById('pause-overlay').style.display = 'flex';
+  } else {
+    document.getElementById('pause-overlay').style.display = 'none';
+    gameState.lastTime = performance.now();
+    gameState.animFrame = requestAnimationFrame(gameLoop);
+  }
+}
+
+document.getElementById('pause-btn').onclick = () => togglePause(true);
+document.getElementById('resume-btn').onclick = () => togglePause(false);
+document.getElementById('pause-quit-btn').onclick = () => { stopGame(); showScreen('menu-screen'); };
+
+function handlePointer(clientX, isDown = false) {
+  if (!gameState.running || gameState.paused) return;
+  const rect = canvas.getBoundingClientRect();
+  const x = clientX - rect.left;
+  if (saveData.settings.touchMode === 'slide') {
+    if (isDown || gameState.lastPointerX === null) { gameState.lastPointerX = x; return; }
+    const deltaX = (x - gameState.lastPointerX) * 1.25;
+    gameState.lastPointerX = x;
+    gameState.playerX = Math.max(0, Math.min(canvas.width - gameState.playerSize, gameState.playerX + deltaX));
+  } else {
+    gameState.playerX = Math.max(0, Math.min(canvas.width - gameState.playerSize, x - gameState.playerSize / 2));
+  }
+}
+
+canvas.addEventListener('pointerdown', e => handlePointer(e.clientX, true));
+canvas.addEventListener('pointermove', e => { if (e.buttons > 0 || e.pointerType === 'touch') handlePointer(e.clientX, false); });
+canvas.addEventListener('pointerup', () => { gameState.lastPointerX = null; });
+canvas.addEventListener('pointercancel', () => { gameState.lastPointerX = null; });
+
+window.addEventListener('keydown', e => {
+  if (!gameState.running) return;
+  if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { togglePause(); return; }
+  if (gameState.paused) return;
+  const step = 35;
+  if (e.key === 'ArrowLeft') gameState.playerX = Math.max(0, gameState.playerX - step);
+  else if (e.key === 'ArrowRight') gameState.playerX = Math.min(canvas.width - gameState.playerSize, gameState.playerX + step);
+});
+
+function checkCollision(x1, y1, w1, h1, x2, y2, w2, h2) {
+  return x1 < x2 + w2 && x1 + w1 > x2 && y1 < y2 + h2 && y1 + h1 > y2;
+}
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+function gameLoop(now) {
+  if (!gameState.running || gameState.paused) return;
+  const dt = Math.min(0.1, (now - gameState.lastTime) / 1000);
+  gameState.lastTime = now;
+
+  const vx = gameState.playerX - gameState.prevPlayerX;
+  gameState.prevPlayerX = gameState.playerX;
+  if (saveData.settings.reduceMotion) {
+    gameState.playerTilt = 0;
+  } else {
+    const targetTilt = Math.max(-0.24, Math.min(0.24, vx * 0.016));
+    gameState.playerTilt = lerp(gameState.playerTilt, targetTilt, Math.min(1, dt * 15));
+  }
+
+  if (gameState.flashAlpha > 0) gameState.flashAlpha = Math.max(0, gameState.flashAlpha - dt * 1.4);
+
+  gameState.score += 1;
+  gameState.speed += 0.002;
+  gameState.spawnTimer += dt;
+
+  const height = Math.floor(gameState.score / 10);
+  let targetNight = 0;
+  if (saveData.settings.skyMode === 'night') targetNight = 1;
+  else if (saveData.settings.skyMode === 'day') targetNight = 0;
+  else targetNight = (Math.floor(height / 500) % 2 === 1) ? 1 : 0;
+  gameState.nightAmount = lerp(gameState.nightAmount, targetNight, Math.min(1, dt * 2.5));
+
+  if (gameState.nightAmount > 0.5) hud.classList.add('night-hud');
+  else hud.classList.remove('night-hud');
+
+  for (let c of gameState.clouds) {
+    c.y += gameState.speed * c.speed;
+    if (c.y > canvas.height + 60) { c.y = -40; c.x = Math.random() * Math.max(1, canvas.width - c.w); }
+  }
+
+  if (gameState.spawnTimer > 0.7) {
+    gameState.spawnTimer = 0;
+    const obsW = 55;
+    gameState.obstacles.push({ x: Math.random() * Math.max(1, canvas.width - obsW), y: -38, w: obsW, h: 38, phase: Math.random() * Math.PI * 2 });
+    if (Math.random() < 0.55) {
+      const coinSize = 35;
+      gameState.coins.push({ x: Math.random() * Math.max(1, canvas.width - coinSize), y: -75, size: coinSize });
+    }
+  }
+
+  for (let i = gameState.obstacles.length - 1; i >= 0; i--) {
+    let b = gameState.obstacles[i];
+    b.y += gameState.speed;
+    if (checkCollision(gameState.playerX, gameState.playerY, gameState.playerSize, gameState.playerSize, b.x, b.y, b.w, b.h)) { triggerGameOver(); return; }
+    if (b.y > canvas.height + 120) gameState.obstacles.splice(i, 1);
+  }
+
+  for (let i = gameState.coins.length - 1; i >= 0; i--) {
+    let c = gameState.coins[i];
+    c.y += gameState.speed;
+    if (checkCollision(gameState.playerX, gameState.playerY, gameState.playerSize, gameState.playerSize, c.x, c.y, c.size, c.size)) {
+      gameState.runCoins += 1;
+      if (saveData.settings.screenFlash && !saveData.settings.reduceMotion) gameState.flashAlpha = 0.25;
+      gameState.coins.splice(i, 1);
+    } else if (c.y > canvas.height + 50) gameState.coins.splice(i, 1);
+  }
+
+  drawGame(now);
+  const displayBest = Math.max(saveData.highScore, height);
+  hud.innerHTML = `Height: ${height}m (Best: ${displayBest}m) &nbsp; | &nbsp; Coins: ${gameState.runCoins}`;
+  gameState.animFrame = requestAnimationFrame(gameLoop);
+}
+function drawRoundedRect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
+
+function drawOutlinedRoundedRect(x, y, w, h, r, fill, stroke = "#ffffff", lw = 2.5) {
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
+  ctx.fillStyle = fill; ctx.fill();
+  ctx.lineWidth = lw; ctx.strokeStyle = stroke; ctx.stroke();
+}
+
+function drawEllipse(x, y, w, h) { ctx.beginPath(); ctx.ellipse(x + w/2, y + h/2, w/2, h/2, 0, 0, Math.PI * 2); ctx.fill(); }
+
+function drawGame(now = performance.now()) {
+  const n = gameState.nightAmount;
+  const s = saveData.settings;
+  const hc = s.highContrast;
+  const weird = s.weirdColors;
+  const noMotion = s.reduceMotion;
+
+  ctx.fillStyle = `rgb(${Math.round(lerp(194, 24, n))}, ${Math.round(lerp(235, 28, n))}, ${Math.round(lerp(255, 58, n))})`;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  if (hc) {
+    ctx.save();
+    ctx.strokeStyle = n > 0.5 ? "rgba(255, 255, 255, 0.14)" : "rgba(24, 24, 36, 0.12)";
+    ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+    for (let i = 1; i <= 4; i++) {
+      const lx = (canvas.width / 5) * i;
+      ctx.beginPath(); ctx.moveTo(lx, 0); ctx.lineTo(lx, canvas.height); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  if (n > 0.05) {
+    const starScale = weird ? 2.2 : 1;
+    for (let st of gameState.stars) {
+      const twinkle = noMotion ? 0.85 : (0.5 + 0.5 * Math.sin(now * 0.004 + st.phase));
+      ctx.fillStyle = `rgba(255, 255, 220, ${n * twinkle})`;
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r * starScale, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  let cloudA = lerp(0.85, 0.55, n);
+  if (hc) cloudA *= 0.45;
+  ctx.fillStyle = `rgba(${Math.round(lerp(255, 65, n))}, ${Math.round(lerp(255, 72, n))}, ${Math.round(lerp(255, 115, n))}, ${cloudA})`;
+  for (let c of gameState.clouds) {
+    drawEllipse(c.x, c.y, c.w * 0.55, c.w * 0.35);
+    drawEllipse(c.x + c.w * 0.22, c.y - c.w * 0.1, c.w * 0.5, c.w * 0.4);
+    drawEllipse(c.x + c.w * 0.45, c.y, c.w * 0.5, c.w * 0.32);
+  }
+
+  const found = ALL_COLORS.find(c => c[0] === saveData.equipped) || ALL_COLORS[0];
+  const pRadius = weird ? 22 : 12;
+  const strokeColor = hc ? "#181824" : "#ffffff";
+
+  ctx.save();
+  ctx.translate(gameState.playerX + gameState.playerSize / 2, gameState.playerY + gameState.playerSize / 2);
+  if (!noMotion) ctx.rotate(gameState.playerTilt);
+  if (weird && !noMotion) ctx.scale(1 + Math.sin(now * 0.012) * 0.14, 1 - Math.sin(now * 0.012) * 0.14);
+
+  const half = gameState.playerSize / 2;
+  ctx.fillStyle = toRgb(found[1], 0.75);
+  drawRoundedRect(-half, -half + 3, gameState.playerSize, gameState.playerSize, pRadius);
+  drawOutlinedRoundedRect(-half, -half, gameState.playerSize, gameState.playerSize, pRadius, toRgb(found[1]), strokeColor, hc ? 4 : 2.5);
+
+  if (found[2]) {
+    ctx.fillStyle = "rgb(64, 51, 77)";
+    ctx.font = "bold 18px 'Fredoka', 'Arial Rounded MT Bold', sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(found[2], 0, 1);
+  }
+
+  const bladeWidth = noMotion ? 32 : (14 + Math.abs(Math.sin(now * 0.03)) * 26);
+  ctx.fillStyle = n > 0.5 ? "rgb(170, 175, 200)" : "rgb(80, 80, 100)";
+  ctx.fillRect(-2, -half - 6, 4, 6);
+  drawRoundedRect(-bladeWidth / 2, -half - 9, bladeWidth, 4, 2);
+  ctx.restore();
+
+  const obsRadius = weird ? 19 : 10;
+  for (let b of gameState.obstacles) {
+    const wobbleX = (weird && !noMotion) ? Math.sin(now * 0.01 + (b.phase || 0)) * 5 : 0;
+    ctx.fillStyle = "rgb(180, 40, 40)";
+    drawRoundedRect(b.x + wobbleX, b.y + 3, b.w, b.h, obsRadius);
+    drawOutlinedRoundedRect(b.x + wobbleX, b.y, b.w, b.h, obsRadius, "rgb(235, 75, 85)", strokeColor, hc ? 3.5 : 2);
+  }
+
+  for (let c of gameState.coins) {
+    ctx.fillStyle = "rgb(215, 170, 0)";
+    drawEllipse(c.x, c.y + 2, c.size, c.size);
+    ctx.fillStyle = "rgb(255, 220, 40)";
+    drawEllipse(c.x, c.y, c.size, c.size);
+    ctx.lineWidth = hc ? 3.5 : 2; ctx.strokeStyle = strokeColor; ctx.stroke();
+  }
+
+  if (gameState.flashAlpha > 0 && s.screenFlash && !noMotion) {
+    ctx.fillStyle = `rgba(255, 240, 120, ${gameState.flashAlpha})`;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+function triggerGameOver() {
+  stopGame();
+  saveData.coins += gameState.runCoins;
+  const height = Math.floor(gameState.score / 10);
+  let isNewBest = false;
+  if (height > saveData.highScore) { saveData.highScore = height; isNewBest = true; }
+  saveData.save();
+  const bestText = isNewBest ? `NEW HIGH SCORE: ${height}m!` : `Height Reached: ${height}m (Best: ${saveData.highScore}m)`;
+  showPopup(isNewBest ? "New Record!" : "Ouch!", `${bestText}\nCoins Collected: +${gameState.runCoins}`, [
+    { label: "TRY AGAIN", color: [0.55, 0.92, 0.68], onClick: () => startGame() },
+    { label: "BACK TO MENU", color: [0.68, 0.88, 1.0], onClick: () => showScreen('menu-screen') }
+  ]);
+}
+
+if (!saveData.accepted_tos) showScreen('tos-screen');
+else if (!saveData.device) showScreen('device-screen');
+else showScreen('menu-screen');
+</script>
+</body>
+</html>
