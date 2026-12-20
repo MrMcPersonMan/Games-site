@@ -4,7 +4,6 @@ from pathlib import Path
 
 def insertB64(encodedString):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="position: fixed; top: 0; left: 0;">
-        <style>[...]</style>
           <foreignObject x="0" y="0" width="100%" height="100%">
             <body xmlns="http://www.w3.org/1999/xhtml">
             <meta content="width=device-width, initial-scale=1.0" name="viewport"></meta>
