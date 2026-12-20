@@ -1,0 +1,156 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Space Probe</title>
+    
+    <style type="text/css">
+        #reset {
+            position: absolute;
+            left: 350px;
+            top: 10px;
+            z-index: 999;
+        }
+    </style>
+    <script type="text/javascript"
+            src = "resources/simpleGame.js">
+    </script>
+    <script type = "text/javascript"
+            src = "resources/spaceLib.js"></script>
+    <script type="text/javascript">
+        var scene;
+        var frog;
+        var flies;
+        var leaves;
+        var scoreBoard;
+        var hits;
+        var NUMFLIES = 3;
+        var timer;
+        var time;
+        var joy;
+        var music;
+        var random;
+
+        function init(){
+            scoreBoard = document.getElementById("scoreBoard");
+            hits = 0;
+            timer = new Timer();
+            scene = new Scene();
+            scene.setBG("black");
+            scene.setSize(640, 340);
+            frog = new Frog();
+            random = Math.ceil(Math.random() * 2);
+            //if(scene.touchable){
+                joy = new Joy();
+            //}
+            if(random == 1){
+              music = new Sound("resources/spaceprobemusic.mp3");
+            } else{
+              music = new Sound("resources/spaceprobemusic2.mp3");
+            }
+            setupFlies();
+            scene.start();
+        } // end init
+         function checkJoy(){
+            dx = joy.getDiffX();
+            dy = joy.getDiffY();
+            frog.changeAngleBy(dx / 9);
+            frog.setSpeed((dy * -1) / 6);
+        }
+    
+        function update(){
+            scene.clear();
+            checkTime();
+            music.play();
+            if (scene.touchable){
+              console.log("Mobile device detected. Drag controls enabled.");
+              checkJoy();
+            } else{
+                frog.checkKeys();
+            }
+            for (i = 0; i < NUMFLIES; i++){
+              flies[i].wriggle();
+              checkCollisions(i);
+              flies[i].update();
+            } // end for loop
+            frog.update();
+            updateScore();
+        } // end update();
+   
+        function setupFlies(){
+            flies = new Array(NUMFLIES);
+            for (i = 0; i < NUMFLIES; i++){
+              flies[i] = new Fly();
+            } // end for
+        } // end setupFlies
+        
+        function checkCollisions(flyNum){
+            if (frog.collidesWith(flies[flyNum]) && time > 2){
+                flies[flyNum].reset();
+                alert("Game Over! Final score: " + Math.round(time));
+                scene.stop();
+                restart();
+            } // end if
+        } // end checkCollisions
+        
+        function turnLeft(){
+        	frog.changeAngleBy(-45);
+        };
+        function turnRight(){
+        	frog.changeAngleBy(45);
+        };
+        
+        function updateScore(){
+            //update the scoreboard
+            scoreBoard.innerHTML = "Score: " + Math.round(time);
+        } // end updateScore
+        
+        function checkTime(){
+            time = timer.getElapsedTime();
+        } // end checkTime
+        
+        function restart(){
+            document.location.href = "";
+        } // end restart
+        //var ended;
+        //var src1 = "resources/spaceprobemusic.mp3";
+        //var src2 = "resources/spaceprobemusic2.mp3";
+        /*function cycle(){
+            ended = false;
+            if(music.snd.src == src1){
+                music.snd.src = src2;
+                ended = true;
+            } else{
+                if(ended == false){
+                    music.snd.src = src1;
+                }
+            }
+        }*/
+    </script>
+    
+</head>
+<body onload = "init()">
+    <div id = "scoreBoard">Time: 0</div>
+    <style>
+        #scoreBoard{
+            position: absolute;
+            font-family: monospace;
+            font-size: 125%;
+            left: 50px;
+            top: 50px;
+            z-index: 999;
+            color: white;
+        }
+        #reset{
+            position: absolute;
+            left: 500px;
+            top: 50px;
+            z-index: 999;
+            color: white;
+        }
+    </style>
+    <div id = "reset">
+    </div>
+</body>
+
+</html>
