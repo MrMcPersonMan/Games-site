@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angel's Minesweeper</title>
+<style>
+  body {
+    font-family: "Segoe UI", sans-serif;
+    background: #ffe6f2;
+    color: #ff1493;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  #game-container {
+    flex: 0 0 auto;
+    padding: 10px;
+    text-align: center;
+    width: 55%;
+    min-width: 320px;
+  }
+
+  #tutorial {
+    flex: 0 0 25%;
+    background: #fff0f6;
+    border-left: 3px solid #ff99cc;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 15px;
+    font-size: 14px;
+  }
+
+  #tutorial h2 {
+    color: #ff4da6;
+    font-size: 18px;
+  }
+
+  h1 {
+    margin: 5px;
+    font-size: 22px;
+    color: #ff4da6;
+  }
+
+  select, button {
+    font-size: 14px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 2px solid #ff4da6;
+    background: #fff0f6;
+    color: #ff1493;
+    cursor: pointer;
+  }
+
+  #info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 8px auto;
+    font-size: 16px;
+  }
+
+  #board {
+    display: grid;
+    justify-content: center;
+    background: #ffb6c1;
+    border: 3px solid #ff69b4;
+    box-shadow: 0 0 8px #ff99cc;
+    margin: 0 auto;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .cell {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ff80ab;
+    border: 1px solid #ff4da6;
+    font-weight: bold;
+    user-select: none;
+    color: #fff;
+    border-radius: 4px;
+    transition: background 0.1s;
+    font-size: 12px;
+  }
+
+  .cell:hover { background: #ff99cc; }
+  .revealed { background: #fff0f6; color: #ff1493; }
+  .flagged { background: #ff4da6; color: #fff; }
+  .mine { background: #ff0066; color: white; }
+
+  @media (max-width: 900px) {
+    body { flex-direction: column; height: auto; overflow: auto; }
+    #game-container, #tutorial { width: 90%; }
+    #tutorial { border-left: none; border-top: 3px solid #ff99cc; margin-top: 10px; }
+  }
+</style>
+</head>
+<body>
+  <div id="game-container">
+    <h1>💖 Angel's Minesweeper 💣</h1>
+
+    <div id="controls">
+      <label for="difficulty">Difficulty: </label>
+      <select id="difficulty">
+        <option value="easy">Easy (9×9, 10 mines)</option>
+        <option value="medium">Medium (16×16, 40 mines)</option>
+        <option value="hard">Hard (24×24, 99 mines)</option>
+      </select>
+      <button onclick="startGame()">Start Game</button>
+    </div>
+
+    <div id="info">
+      <div id="mineCount">💣 000</div>
+      <button id="resetBtn" onclick="startGame()">😎</button>
+      <div id="timer">⏱️ 000</div>
+    </div>
+
+    <div id="board"></div>
+  </div>
+
+  <div id="tutorial">
+    <h2>🎀 How to Play</h2>
+    <p>Welcome to <b>Angel’s Minesweeper</b>! Your goal is to uncover all the safe squares without clicking on any mines. </p>
+
+    <h3>🪄 Controls</h3>
+    <ul>
+      <li><b>Left Click:</b> Reveal a cell.</li>
+      <li><b>Right Click:</b> Place or remove a flag 🚩 to mark a suspected mine.</li>
+      <li><b>Reset Button:</b> Click 😎 to restart anytime.</li>
+    </ul>
+
+    <h3>💎 Tips</h3>
+    <ul>
+      <li>Numbers show how many mines are touching that cell.</li>
+      <li>Use logic! If a "1" touches one hidden square, that square must be a mine.</li>
+      <li>Flag all suspected mines, then clear the rest safely!</li>
+      <li>Try to beat your best time.</li>
+    </ul>
+
+    <h3>🌸 Difficulty Levels</h3>
+    <ul>
+      <li><b>Easy:</b> 9×9 board with 10 mines.</li>
+      <li><b>Medium:</b> 16×16 board with 40 mines.</li>
+      <li><b>Hard:</b> 24×24 board with 99 mines.</li>
+    </ul>
+
+    <h3>🌟 Fun Challenge</h3>
+    <p>Can you clear the hardest level under 120 seconds?!</p>
+
+    <p style="text-align:center; font-size:14px; margin-top:30px;">
+      Made with 💖 by <b>Angel</b> ✨
+    </p>
+  </div>
+
+<script>
+let boardElement = document.getElementById("board");
+let mineCountDisplay = document.getElementById("mineCount");
+let timerDisplay = document.getElementById("timer");
+let resetBtn = document.getElementById("resetBtn");
+
+let board = [];
+let rows, cols, mines;
+let gameOver = false;
+let flags = 0;
+let timer = 0;
+let timerInterval;
+
+function startGame() {
+  clearInterval(timerInterval);
+  timer = 0;
+  timerDisplay.textContent = "⏱️ 000";
+  flags = 0;
+  mineCountDisplay.textContent = "💣 000";
+  gameOver = false;
+  boardElement.innerHTML = "";
+  resetBtn.textContent = "😎";
+
+  let difficulty = document.getElementById("difficulty").value;
+  let cellSize;
+
+  if (difficulty === "easy") { rows = cols = 9; mines = 10; cellSize = 36; }
+  else if (difficulty === "medium") { rows = cols = 16; mines = 40; cellSize = 28; }
+  else { rows = cols = 24; mines = 99; cellSize = 22; }
+
+  boardElement.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
+  mineCountDisplay.textContent = `💣 ${String(mines).padStart(3, "0")}`;
+
+  // initialize board
+  board = Array.from({ length: rows }, () =>
+    Array.from({ length: cols }, () => ({
+      mine: false,
+      revealed: false,
+      flagged: false,
+      adjacent: 0
+    }))
+  );
+
+  // place mines
+  let placed = 0;
+  while (placed < mines) {
+    let r = Math.floor(Math.random() * rows);
+    let c = Math.floor(Math.random() * cols);
+    if (!board[r][c].mine) {
+      board[r][c].mine = true;
+      placed++;
+    }
+  }
+
+  // calculate adjacent counts
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (board[r][c].mine) continue;
+      board[r][c].adjacent = countAdjacentMines(r, c);
+    }
+  }
+
+  // render cells
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const cell = document.createElement("div");
+      cell.classList.add("cell");
+      cell.dataset.row = r;
+      cell.dataset.col = c;
+      cell.addEventListener("click", onCellClick);
+      cell.addEventListener("contextmenu", onRightClick);
+      boardElement.appendChild(cell);
+    }
+  }
+
+  startTimer();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (!gameOver) {
+      timer++;
+      timerDisplay.textContent = `⏱️ ${String(timer).padStart(3, "0")}`;
+    }
+  }, 1000);
+}
+
+function countAdjacentMines(r, c) {
+  let count = 0;
+  for (let dr = -1; dr <= 1; dr++) {
+    for (let dc = -1; dc <= 1; dc++) {
+      if (dr === 0 && dc === 0) continue;
+      let nr = r + dr, nc = c + dc;
+      if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && board[nr][nc].mine)
+        count++;
+    }
+  }
+  return count;
+}
+
+function onCellClick(e) {
+  if (gameOver) return;
+  let r = +this.dataset.row;
+  let c = +this.dataset.col;
+  if (board[r][c].flagged) return;
+  revealCell(r, c);
+  checkWin();
+}
+
+function onRightClick(e) {
+  e.preventDefault();
+  if (gameOver) return;
+  let r = +this.dataset.row;
+  let c = +this.dataset.col;
+  let cell = board[r][c];
+  if (cell.revealed) return;
+  cell.flagged = !cell.flagged;
+  const el = boardElement.children[r * cols + c];
+  el.classList.toggle("flagged", cell.flagged);
+  el.textContent = cell.flagged ? "🚩" : "";
+  flags += cell.flagged ? 1 : -1;
+  mineCountDisplay.textContent = `💣 ${String(mines - flags).padStart(3, "0")}`;
+}
+
+function revealCell(r, c) {
+  if (r < 0 || r >= rows || c < 0 || c >= cols) return;
+  let cell = board[r][c];
+  const el = boardElement.children[r * cols + c];
+  if (cell.revealed || cell.flagged) return;
+
+  cell.revealed = true;
+  el.classList.add("revealed");
+
+  if (cell.mine) {
+    el.classList.add("mine");
+    el.textContent = "💣";
+    gameOver = true;
+    clearInterval(timerInterval);
+    revealAllMines();
+    resetBtn.textContent = "💀";
+    alert("💥 Game Over!");
+    return;
+  }
+
+  if (cell.adjacent > 0) {
+    el.textContent = cell.adjacent;
+  } else {
+    for (let dr = -1; dr <= 1; dr++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        if (dr !== 0 || dc !== 0) revealCell(r + dr, c + dc);
+      }
+    }
+  }
+}
+
+function revealAllMines() {
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const cell = board[r][c];
+      const el = boardElement.children[r * cols + c];
+      if (cell.mine) {
+        el.classList.add("mine");
+        el.textContent = "💣";
+      }
+    }
+  }
+}
+
+function checkWin() {
+  let unrevealed = 0;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (!board[r][c].revealed && !board[r][c].mine) unrevealed++;
+    }
+  }
+  if (unrevealed === 0 && !gameOver) {
+    gameOver = true;
+    clearInterval(timerInterval);
+    resetBtn.textContent = "🎀";
+    alert("🎉 You Win! 💕");
+  }
+}
+
+startGame();
+</script>
+</body>
+</html>
